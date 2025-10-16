@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:gevinst_flutter_task/screens/UserDetails.dart';
+import 'screens/EventTileDemo.dart';
 import 'package:http/http.dart' as http;
 import 'models/User.dart';
 
@@ -47,6 +48,18 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         backgroundColor: Colors.teal,
         title: Text(widget.title),
+        actions: [
+          IconButton(
+            tooltip: 'Event Tile Demo',
+            icon: const Icon(Icons.event_note),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const EventTileDemo()),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView.builder(
         itemCount: users.length,
